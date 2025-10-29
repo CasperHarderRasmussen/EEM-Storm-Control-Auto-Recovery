@@ -1,0 +1,9 @@
+event manager applet Error_Recovery
+event syslog pattern "%STORM_CONTROL-3-SHUTDOWN: A packet storm was detected on Gi0/0/0. The interface has been disabled."
+trigger delay 600
+action 10 cli command "enable"
+action 15 cli command "conf t"
+action 20 cli command "int Gi0/0/0"
+action 25 cli command "shutdown"
+action 30 cli command "no shutdown"
+action 35 cli command "end"
